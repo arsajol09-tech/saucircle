@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>SAUCircle · SAU 85 Batch</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07130e">
+<style>
+:root{--bg:#07130e;--bg2:#0d2218;--card:rgba(255,255,255,.055);--bd:rgba(255,255,255,.1);--ink:#f2f6ef;--mute:#8fa597;--g:#34d399;--gold:#f5c76a;--grad:linear-gradient(135deg,#34d399,#f5c76a)}
+@media (prefers-color-scheme:light){:root{--bg:#f3f7f1;--bg2:#e3efe4;--card:rgba(255,255,255,.85);--bd:rgba(20,60,40,.12);--ink:#10241a;--mute:#5b7466;--g:#0f9d6b;--gold:#b7791f;--grad:linear-gradient(135deg,#0f9d6b,#d69e2e)}}
+*{box-sizing:border-box}html,body{margin:0;color:var(--ink);font-family:Inter,system-ui,"Noto Sans Bengali",sans-serif}
+body{max-width:520px;margin:auto;min-height:100vh;padding:env(safe-area-inset-top,0px) 0 96px;background:radial-gradient(500px 300px at 85% -5%,rgba(52,211,153,.22),transparent),radial-gradient(400px 300px at -10% 20%,rgba(245,199,106,.14),transparent),var(--bg)}
+header{padding:18px 16px 6px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:800;letter-spacing:-.5px}.logo b,.hero span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{font-size:11px;padding:4px 10px;border-radius:99px;border:1px solid var(--bd);color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:22px;margin:12px;padding:16px;backdrop-filter:blur(14px)}
+.hero{padding:26px 20px 4px}.hero h2{font-size:30px;line-height:1.15;margin:0 0 8px;letter-spacing:-.8px}.hero p{color:var(--mute);margin:0}
+input,select,textarea{width:100%;padding:13px 14px;margin:5px 0 8px;border:1px solid var(--bd);border-radius:14px;background:rgba(127,127,127,.08);color:var(--ink);font:inherit;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--g)}select option{color:#111}
+button{background:var(--grad);color:#06140d;border:0;border-radius:14px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}
+button:disabled{opacity:.6}
+button.ghost{background:rgba(127,127,127,.12);color:var(--ink);font-weight:600;padding:8px 14px;border-radius:99px}
+button.ghost.on{background:rgba(52,211,153,.2);color:var(--g)}
+button.link{background:none;color:var(--g);padding:8px 0}
+.full{width:100%;margin-top:6px}
+.privacy{display:flex;gap:10px;font-size:12.5px;line-height:1.5;color:var(--mute);border:1px solid var(--bd);border-radius:16px;padding:12px;margin-top:12px;background:rgba(52,211,153,.07)}
+.err{color:#f87171;font-size:13px;min-height:16px}
+.top{display:flex;gap:11px;align-items:center}
+.av{width:42px;height:42px;border-radius:14px;background:var(--grad);display:grid;place-items:center;font-weight:800;color:#06140d;flex:none}
+.bot{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;background:rgba(245,199,106,.18);color:var(--gold);border:1px solid rgba(245,199,106,.4)}
+.meta{font-size:12px;color:var(--mute)}.post{line-height:1.6;margin:12px 0 4px;white-space:pre-wrap;word-break:break-word}
+.acts{display:flex;gap:8px;margin-top:10px}
+.cm{font-size:13px;margin-top:8px;padding-left:10px;border-left:2px solid var(--g)}.cm b{color:var(--g)}
+.row{display:flex;gap:8px}.row input{margin:8px 0 0}.row button{margin-top:8px;padding:10px 14px}
+nav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:12px;right:12px;max-width:496px;margin:auto;background:var(--card);border:1px solid var(--bd);backdrop-filter:blur(18px);border-radius:24px;display:flex;justify-content:space-around;padding:8px 4px}
+nav button{background:none;color:var(--mute);padding:6px 8px;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button.on{color:var(--g)}nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+var SB_URL="https://czdwibatdkxaenwexpzc.supabase.co",SB_KEY="sb_publishable_7QZjJCZZhqafEhV50Aez0g_kccj4rkB";
+var sb=supabase.createClient(SB_URL,SB_KEY);
+var S={user:null,prof:null,posts:[],pending:[],tab:"feed",mode:"login",err:"",busy:false,open:{},ready:false},D={};
+var ic={feed:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',chat:'<path d="M21 12a8 8 0 0 1-11.5 7.2L3 21l1.8-6.5A8 8 0 1 1 21 12z"/>',story:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',reel:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/>',admin:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'};
+var lb={feed:"Feed",chat:"Chats",story:"Stories",reel:"Reels",admin:"Admin"};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function val(id){return(D[id]||"").trim()}
+function inp(id,ph,type,extra){return'<input id="'+id+'" placeholder="'+ph+'" type="'+(type||"text")+'" '+(extra||"")+' value="'+esc(D[id]||"")+'" oninput="D[this.id]=this.value">'}
+function ago(t){var m=(Date.now()-new Date(t))/60000;if(m<1)return"এইমাত্র";if(m<60)return Math.floor(m)+" মি.";if(m<1440)return Math.floor(m/60)+" ঘ.";return Math.floor(m/1440)+" দিন"}
+function setMode(m){S.mode=m;S.err="";render()}
+function setTab(t){S.tab=t;render();if(t=="admin")loadPending()}
+async function loadProf(){
+ var r=await sb.from("profiles").select("*").eq("id",S.user.id).maybeSingle();
+ S.prof=r.data;
+ if(S.prof&&S.prof.approved){await loadPosts();if(S.prof.role=="admin")await loadPending()}
+}
+async function loadPosts(){
+ var r=await sb.from("posts").select("id,body,source_url,created_at,profiles(name,is_bot),comments(id,body,created_at,profiles(name)),reactions(user_id)").order("created_at",{ascending:false}).limit(50);
+ S.posts=r.data||[];
+}
+async function loadPending(){
+ var r=await sb.from("profiles").select("id,name,section,profile_private(reg_no,phone)").eq("approved",false).eq("is_bot",false);
+ S.pending=r.data||[];render();
+}
+async function signup(){
+ var n=val("n"),r=val("r"),p=val("p"),pw=D.pw||"";
+ var num=Number(r);
+ if(!n||!r||!p||!pw){S.err="সব ঘর পূরণ করুন";return render()}
+ if(!/^\d{8}$/.test(r)||num<26010125||num>26010625){S.err="রেজিস্ট্রেশন নম্বর ঠিক নেই (এই ব্যাচের নম্বর দিন)";return render()}
+ if(pw.length<6){S.err="পাসওয়ার্ড কমপক্ষে ৬ অক্ষর দিন";return render()}
+ S.busy=true;S.err="";render();
+ var res=await sb.auth.signUp({email:r+"@saucircle.app",password:pw,options:{data:{name:n,reg_no:r,phone:p,section:D.s||"১"}}});
+ S.busy=false;
+ if(res.error){var m=res.error.message;S.err=/already|registered/i.test(m)?"এই নম্বর দিয়ে আগেই একাউন্ট খোলা হয়েছে":/database|not allowed|invalid/i.test(m)?"রেজিস্ট্রেশন নম্বর এই ব্যাচের রেঞ্জে নেই":m;return render()}
+ S.user=res.data.user;await loadProf();render();
+}
+async function login(){
+ var r=val("r"),pw=D.pw||"";
+ if(!r||!pw){S.err="নম্বর ও পাসওয়ার্ড দিন";return render()}
+ S.busy=true;S.err="";render();
+ var res=await sb.auth.signInWithPassword({email:r+"@saucircle.app",password:pw});
+ S.busy=false;
+ if(res.error){S.err="রেজিস্ট্রেশন নম্বর বা পাসওয়ার্ড ভুল";return render()}
+ S.user=res.data.user;await loadProf();render();
+}
+async function logout(){await sb.auth.signOut();S.user=null;S.prof=null;S.posts=[];S.tab="feed";D={};render()}
+async function recheck(){await loadProf();render()}
+async function newPost(){
+ var t=val("pt");if(!t)return;
+ var r=await sb.from("posts").insert({author_id:S.user.id,body:t});
+ if(r.error){S.err="পোস্ট হয়নি: "+r.error.message;return render()}
+ D.pt="";await loadPosts();render();
+}
+async function react(id){
+ var p=S.posts.find(function(x){return x.id==id}),mine=p.reactions.some(function(x){return x.user_id==S.user.id});
+ if(mine)await sb.from("reactions").delete().eq("post_id",id).eq("user_id",S.user.id);
+ else await sb.from("reactions").insert({post_id:id,user_id:S.user.id});
+ await loadPosts();render();
+}
+async function comment(id){
+ var t=val("c"+id);if(!t)return;
+ await sb.from("comments").insert({post_id:id,author_id:S.user.id,body:t});
+ D["c"+id]="";await loadPosts();render();
+}
+function tog(id){S.open[id]=!S.open[id];render()}
+async function approve(id){await sb.from("profiles").update({approved:true}).eq("id",id);await loadPending()}
+function render(){
+ var h='<header><div class="logo">SAU<b>Circle</b></div>'+(S.prof&&S.prof.approved?'<button class="ghost" onclick="logout()">'+esc(S.prof.name.split(" ")[0])+' · বের হন</button>':'<span class="pill">SAU 85 Batch</span>')+'</header>';
+ if(!S.ready){h+='<div class="card meta">লোড হচ্ছে...</div>'}
+ else if(!S.user){
+  h+='<div class="hero"><h2>আমাদের ব্যাচ,<br><span>আমাদের স্পেস।</span></h2><p>শুধু SAU 85-এর জন্য, প্রাইভেট ও নিরাপদ।</p></div><div class="card">';
+  if(S.mode=="signup")h+=inp("n","পূর্ণ নাম")+inp("r","রেজিস্ট্রেশন নম্বর","text",'inputmode="numeric"')+inp("p","ফোন নম্বর","tel")+'<select id="s" onchange="D.s=this.value">'+["১","২","৩","৪","৫"].map(function(x){return'<option value="'+x+'"'+(D.s==x?" selected":"")+'>সেকশন '+x+'</option>'}).join("")+'</select>'+inp("pw","পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)","password")+'<div class="err">'+esc(S.err)+'</div><button class="full" '+(S.busy?"disabled":"")+' onclick="signup()">'+(S.busy?"অপেক্ষা করুন...":"আবেদন করুন")+'</button><button class="link" onclick="setMode(\'login\')">আগেই একাউন্ট আছে? লগইন</button><div class="privacy"><span>🔒</span><span>আপনার সব তথ্য শুধুমাত্র নিরাপত্তার কাজে ব্যবহার করা হবে। এগুলো অন্য কোনো কাজে ব্যবহার করা হবে না, এবং অ্যাডমিন ছাড়া আর কেউ দেখতে বা জানতে পারবে না।</span></div>';
+  else h+=inp("r","রেজিস্ট্রেশন নম্বর","text",'inputmode="numeric"')+inp("pw","পাসওয়ার্ড","password")+'<div class="err">'+esc(S.err)+'</div><button class="full" '+(S.busy?"disabled":"")+' onclick="login()">'+(S.busy?"অপেক্ষা করুন...":"লগইন")+'</button><button class="link" onclick="setMode(\'signup\')">নতুন? আবেদন করুন</button>';
+  h+='</div>'}
+ else if(!S.prof){h+='<div class="card"><b>একাউন্ট পাওয়া যায়নি</b><p class="meta">অ্যাডমিনের সাথে যোগাযোগ করুন।</p><button class="ghost" onclick="logout()">বের হন</button></div>'}
+ else if(!S.prof.approved){h+='<div class="card"><b style="font-size:18px">আবেদন জমা হয়েছে ✅</b><p class="meta">অ্যাডমিন আপনার তথ্য যাচাই করে অ্যাপ্রুভ করলে ঢুকতে পারবেন।</p><div class="acts"><button onclick="recheck()">আবার চেক করুন</button><button class="ghost" onclick="logout()">বের হন</button></div></div>'}
+ else if(S.tab=="feed"){
+  h+='<div class="card"><textarea id="pt" rows="2" placeholder="ব্যাচের সাথে কিছু শেয়ার করুন..." oninput="D.pt=this.value">'+esc(D.pt||"")+'</textarea><div class="err">'+esc(S.err)+'</div><button onclick="newPost()">Post</button></div>';
+  if(!S.posts.length)h+='<div class="card meta">এখনো কোনো পোস্ট নেই। প্রথম পোস্টটা আপনিই দিন!</div>';
+  S.posts.forEach(function(p){
+   var nm=p.profiles?p.profiles.name:"Member",mine=p.reactions.some(function(x){return x.user_id==S.user.id});
+   h+='<div class="card"><div class="top"><div class="av">'+esc(nm.charAt(0))+'</div><div><b>'+esc(nm)+'</b>'+(p.profiles&&p.profiles.is_bot?'<span class="bot">BOT</span>':'')+'<div class="meta">'+ago(p.created_at)+'</div></div></div><div class="post">'+esc(p.body)+'</div>'+(p.source_url?'<a class="meta" href="'+esc(p.source_url)+'" target="_blank" rel="noopener">সোর্স দেখুন ↗</a>':'')+'<div class="acts"><button class="ghost'+(mine?" on":"")+'" onclick="react('+p.id+')">🌱 '+p.reactions.length+'</button><button class="ghost" onclick="tog('+p.id+')">💬 '+p.comments.length+'</button></div>'+(S.open[p.id]?p.comments.map(function(c){return'<div class="cm"><b>'+esc(c.profiles?c.profiles.name:"")+'</b> '+esc(c.body)+'</div>'}).join("")+'<div class="row">'+inp("c"+p.id,"কমেন্ট লিখুন...")+'<button onclick="comment('+p.id+')">Send</button></div>':'')+'</div>'})}
+ else if(S.tab=="admin"){
+  h+='<div class="card"><b>অ্যাপ্রুভের অপেক্ষায় ('+S.pending.length+')</b></div>';
+  S.pending.forEach(function(u){var pr=Array.isArray(u.profile_private)?u.profile_private[0]:u.profile_private;pr=pr||{};
+   h+='<div class="card"><b>'+esc(u.name)+'</b> <span class="meta">সেকশন '+esc(u.section)+'</span><div class="meta">রেজি: '+esc(pr.reg_no)+' · ফোন: '+esc(pr.phone)+'</div><div class="acts"><button onclick="approve(\''+u.id+'\')">অ্যাপ্রুভ</button></div></div>'})}
+ else{h+='<div class="card"><b>'+lb[S.tab]+'</b><p class="meta">এটা পরের ধাপে আসবে।</p></div>'}
+ if(S.prof&&S.prof.approved){var tabs=["feed","chat","story","reel"];if(S.prof.role=="admin")tabs.push("admin");
+  h+='<nav>'+tabs.map(function(k){return'<button class="'+(S.tab==k?"on":"")+'" onclick="setTab(\''+k+'\')"><svg viewBox="0 0 24 24">'+ic[k]+'</svg>'+lb[k]+'</button>'}).join("")+'</nav>'}
+ document.getElementById("app").innerHTML=h}
+(async function(){
+ var s=await sb.auth.getSession();
+ if(s.data.session){S.user=s.data.session.user;await loadProf()}
+ S.ready=true;render();
+})();
+</script>
+</body>
+</html>
